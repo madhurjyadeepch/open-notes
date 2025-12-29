@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Light Theme */
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-textMain font-sans;
+}
+
+/* Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+/* Selection */
+::selection {
+  background: rgba(224, 122, 95, 0.15);
+  color: #1c1917;
+}
+
+/* Focus States */
+*:focus-visible {
+  outline: 2px solid #e07a5f;
+  outline-offset: 2px;
+}
+
+/* Utility Classes */
+@layer utilities {
+
+  /* Simple text button style */
+  .text-link {
+    @apply text-primary hover:text-primaryHover transition-colors cursor-pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Clean card */
+  .card {
+    @apply bg-surface rounded-2xl border border-border shadow-soft;
+  }
+
+  .card:hover {
+    @apply shadow-card border-borderHover;
+  }
+}
+
+/* Input overrides */
+input,
+textarea {
+  @apply bg-surface border border-border text-textMain placeholder:text-textDim rounded-xl;
+}
+
+input:focus,
+textarea:focus {
+  @apply border-primary outline-none ring-2 ring-primary/10;
+}
+
+/* Button base */
+button {
+  @apply transition-all duration-200;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* PDF Text Layer - for selectable text in react-pdf */
+.react-pdf__Page {
+  position: relative;
+}
+
+.react-pdf__Page__textContent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 0.2;
+  line-height: 1.0;
+  user-select: text;
+}
+
+.react-pdf__Page__textContent span {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0% 0%;
+}
+
+.react-pdf__Page__textContent::selection,
+.react-pdf__Page__textContent span::selection {
+  background: rgba(224, 122, 95, 0.3);
+}
+
+.react-pdf__Page__canvas {
+  display: block;
+}
+
+.react-pdf__Page__annotations {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* AI Chat Markdown Styles */
+.markdown-body {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.markdown-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.markdown-body code {
+  word-break: break-word;
+}
+
+.markdown-body p,
+.markdown-body li {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.markdown-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Custom dark scrollbar for AI chat */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
